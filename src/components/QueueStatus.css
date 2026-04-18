@@ -1,0 +1,131 @@
+/* ── Queue Status Page ── */
+.queue-page { padding: 32px 0 60px; }
+
+.queue-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+/* ── Stats row ── */
+.queue-stats { margin-bottom: 28px; }
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 20px 16px;
+}
+.stat-icon { font-size: 1.5rem; }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+/* ── Stall list ── */
+.stall-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stall-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 36px 44px 1fr auto;
+  grid-template-rows: auto 6px;
+  align-items: center;
+  column-gap: 14px;
+  transition: var(--transition);
+  animation: fadeInUp 0.4s ease;
+}
+.stall-card:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+.stall-best {
+  border-color: rgba(67,233,123,0.4);
+  background: rgba(67,233,123,0.06);
+  box-shadow: 0 0 20px rgba(67,233,123,0.1);
+}
+
+.stall-rank {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+.stall-emoji { font-size: 1.7rem; text-align: center; }
+
+.stall-info { min-width: 0; }
+.stall-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stall-section { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+.best-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(67,233,123,0.15);
+  color: #43e97b;
+  padding: 2px 8px;
+  border-radius: 50px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.stall-wait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+  text-align: center;
+}
+.wait-num { font-size: 1.5rem; font-weight: 900; font-family: var(--font-display); line-height: 1; }
+.wait-unit { font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
+
+.wait-low  .wait-num { color: var(--crowd-low); }
+.wait-med  .wait-num { color: var(--crowd-med); }
+.wait-high .wait-num { color: var(--crowd-high); }
+
+/* Progress bar — spans full width in second row */
+.stall-bar-wrap {
+  grid-column: 1 / -1;
+  height: 5px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 50px;
+  overflow: hidden;
+}
+.stall-bar {
+  height: 100%;
+  border-radius: 50px;
+  transition: width 0.6s ease;
+}
+.stall-bar.wait-low  { background: var(--crowd-low); }
+.stall-bar.wait-med  { background: var(--crowd-med); }
+.stall-bar.wait-high { background: var(--crowd-high); }
+
+.queue-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-top: 24px;
+}
+
+@media (max-width: 500px) {
+  .stall-card { grid-template-columns: 28px 36px 1fr auto; column-gap: 10px; }
+}

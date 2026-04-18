@@ -1,13 +1,220 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ===========================
+   SMART STADIUM — GLOBAL CSS
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --primary:       #6c63ff;
+  --primary-dark:  #4b44d1;
+  --secondary:     #ff6b6b;
+  --accent:        #43e97b;
+  --accent2:       #f7971e;
+
+  --bg:            #0d0f1a;
+  --bg2:           #13162a;
+  --bg3:           #1a1e35;
+  --surface:       #1e2340;
+  --surface2:      #252a4a;
+  --border:        rgba(255,255,255,0.08);
+
+  --text:          #f0f2ff;
+  --text-muted:    rgba(240,242,255,0.55);
+
+  --crowd-low:     #43e97b;
+  --crowd-med:     #f7c948;
+  --crowd-high:    #ff4d6d;
+
+  --radius:        14px;
+  --radius-sm:     8px;
+  --radius-lg:     22px;
+
+  --shadow:        0 8px 32px rgba(0,0,0,0.45);
+  --shadow-glow:   0 0 24px rgba(108,99,255,0.25);
+
+  --transition:    all 0.28s cubic-bezier(.4,0,.2,1);
+
+  --font-main:     'Inter', sans-serif;
+  --font-display:  'Outfit', sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Light mode overrides */
+body.light {
+  --bg:      #f0f4ff;
+  --bg2:     #e8eeff;
+  --bg3:     #dce4ff;
+  --surface:  #ffffff;
+  --surface2: #f5f7ff;
+  --border:  rgba(0,0,0,0.08);
+  --text:    #12172b;
+  --text-muted: rgba(18,23,43,0.55);
+  --shadow:  0 8px 32px rgba(0,0,0,0.12);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.4s, color 0.4s;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+ul { list-style: none; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 50px; }
+
+/* ── Utility classes ── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow), var(--shadow-glow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(108,99,255,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108,99,255,0.5); }
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: #fff; }
+
+.btn-ghost {
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--text), var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 32px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-green { background: rgba(67,233,123,0.15); color: #43e97b; }
+.badge-yellow { background: rgba(247,201,72,0.15); color: #f7c948; }
+.badge-red { background: rgba(255,77,109,0.15); color: #ff4d6d; }
+.badge-purple { background: rgba(108,99,255,0.15); color: var(--primary); }
+
+/* ── Fade-in animation ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(1);    opacity: 0.8; }
+  100% { transform: scale(1.6);  opacity: 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.animate-fade { animation: fadeInUp 0.5s ease forwards; }
+.animate-float { animation: float 3.5s ease-in-out infinite; }
+
+/* ── Grid ── */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+
+/* ── Page wrapper ── */
+.page-wrapper {
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--border); margin: 32px 0; }
+
+/* ── Glow dot ── */
+.live-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #43e97b;
+  box-shadow: 0 0 0 3px rgba(67,233,123,0.3);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(67,233,123,0.3); }
+  50%       { box-shadow: 0 0 0 7px rgba(67,233,123,0.1); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .card { padding: 18px; }
 }
